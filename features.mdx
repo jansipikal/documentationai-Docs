@@ -1,0 +1,131 @@
+---
+title: Core Features of Doklado
+description: Explore the essential tools in Doklado for handling receipts, issuing invoices, and automating your accounting processes.
+---
+
+## Overview
+
+Doklado provides powerful tools to streamline your accounting workflow. You can process receipts and invoices using OCR technology, issue professional invoices with custom branding, and automate accounting entries with bank reconciliation. These features help you handle up to 300 documents in just 30 seconds.
+
+<Columns cols={3}>
+  <Card title="OCR Processing" icon="zap" href="#processing">
+    Extract data from receipts and invoices automatically.
+  </Card>
+  <Card title="Invoice Issuing" icon="file-text" href="#invoicing">
+    Create and customize invoices for your clients.
+  </Card>
+  <Card title="Automation" icon="settings" href="#automation">
+    Sync bank transactions and post accounting entries.
+  </Card>
+</Columns>
+
+## Processing Receipts and Invoices with OCR
+
+Upload scanned receipts or photos of invoices, and Doklado's OCR engine extracts key details like amounts, dates, VAT rates, and supplier information.
+
+<Callout kind="tip">
+  For best results, ensure receipts are well-lit and straight. OCR accuracy exceeds 95% for standard formats.
+</Callout>
+
+<Steps>
+  <Step title="Upload Document" icon="upload">
+    Drag and drop your receipt image or PDF into the dashboard.
+  </Step>
+  <Step title="Review Extraction" icon="search">
+    Verify extracted data such as `amount: 150.00 EUR` and `date: 2024-10-01`.
+  </Step>
+  <Step title="Categorize and Save" icon="save">
+    Assign account codes and save for accounting.
+  </Step>
+</Steps>
+
+## Issuing and Customizing Invoices
+
+Create invoices directly in Doklado with your branding, templates, and recurring options. Customize layouts, add logos, and send via email or portal.
+
+<Tabs>
+  <Tab title="Web Dashboard" icon="monitor">
+    Use the intuitive editor to build invoices.
+
+    ```
+    Invoice details:
+    - Client: Acme Corp
+    - Items: Consulting (10h @ 50 EUR)
+    - Total: 500.00 EUR
+    ```
+
+    Preview and send in one click.
+  </Tab>
+  <Tab title="API Integration" icon="code">
+    Generate invoices programmatically.
+
+    <CodeGroup tabs="JavaScript,Python">
+    ```javascript
+    const response = await fetch('https://api.example.com/invoices', {
+      method: 'POST',
+      headers: { 'Authorization': 'Bearer YOUR_API_KEY' },
+      body: JSON.stringify({
+        clientId: '12345',
+        items: [{ description: 'Service', quantity: 1, price: 500 }],
+        dueDate: '2024-11-01'
+      })
+    });
+    ```
+    ```python
+    import requests
+    response = requests.post(
+      'https://api.example.com/invoices',
+      headers={'Authorization': 'Bearer YOUR_API_KEY'},
+      json={
+        'clientId': '12345',
+        'items': [{'description': 'Service', 'quantity': 1, 'price': 500}],
+        'dueDate': '2024-11-01'
+      }
+    )
+    ```
+    </CodeGroup>
+  </Tab>
+</Tabs>
+
+## Automating Accounting Entries and Bank Reconciliation
+
+Connect your bank account to automatically match transactions with receipts and post entries to your ledger. Rules engine handles categorization.
+
+```mermaid
+graph TD
+    A[Bank Transaction] --> B[Match Receipt]
+    B --> C{Valid Match?}
+    C -- Yes --> D[Post Entry]
+    C -- No --> E[Manual Review]
+    D --> F[Reconciled]
+```
+
+<Expandable title="Advanced Rules Setup" default-open="false">
+  Define custom rules like:
+
+  | Rule Name     | Condition              | Action             |
+  |---------------|------------------------|--------------------|
+  | Fuel Expense | Description contains "fuel" | Account 6200      |
+  | Office Supplies | Supplier "Staples"    | VAT 20%, Account 6220 |
+
+  Apply to imports for hands-free processing.
+</Expandable>
+
+<ParamField path="receiptId" param-type="string" required="true">
+  ID of the processed receipt for matching.
+</ParamField>
+
+<ParamField header="X-Bank-Id" param-type="string" required="false">
+  Optional bank identifier for reconciliation.
+</ParamField>
+
+## Next Steps
+
+<Columns cols={2}>
+  <Card title="Get Started" icon="rocket" href="/quickstart" horizontal>
+    Follow the quickstart guide to set up your first workflow.
+  </Card>
+  <Card title="API Docs" icon="book-open" href="/api-reference" horizontal>
+    Integrate Doklado into your systems.
+  </Card>
+</Columns>
